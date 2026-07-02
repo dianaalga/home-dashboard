@@ -37,3 +37,7 @@ section{
 .bd{
   color: #2f365f;
 }
+
+*{
+  /* border: 1px dotted red; */
+}
