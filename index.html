@@ -8,23 +8,14 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#1a1160">
     <title>Home Dashboard</title>
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
     <div class="app" id="app">
         <header class="hero">
             <div class="hero-title">
-                <img class="deco deco-sparkle-1" src="img/sparkle.svg" alt="">
-                <img class="deco deco-sparkle-2" src="img/sparkle-pink.svg" alt="">
                 <p class="kicker">welcome home, player 1</p>
-                <h1>Home <span class="h1-pink">Dashboard</span></h1>
-            </div>
-            <div class="loader">
-                <div class="loader-labels">
-                    <span class="loader-next">next update</span>
-                    <span id="updated">loading...</span>
-                </div>
-                <div class="loader-bar"><div class="loader-fill" id="refresh-bar"></div></div>
+                <h1>Home <span class="h1-pink">Dashboard</span><img class="deco deco-sparkle-1" src="img/sparkle.svg" alt=""><img class="deco deco-sparkle-2" src="img/sparkle-pink.svg" alt=""></h1>
             </div>
             <div class="weather-box" id="weather" title="Today in Berlin">
                 <div class="wx"><span class="wx-label">high</span><span class="wx-value" id="wx-high">--</span></div>
@@ -84,6 +75,12 @@
             </div>
         </section>
 
+        <div class="loader">
+            <span class="loader-label">next update</span>
+            <div class="loader-bar"><div class="loader-fill" id="refresh-bar"></div></div>
+            <span class="loader-label" id="updated">loading...</span>
+        </div>
+
         <footer class="ground">
             <img class="deco deco-cloud-a" src="img/cloud.svg" alt="">
             <img class="deco deco-cloud-b" src="img/cloud.svg" alt="">
@@ -97,6 +94,6 @@
         </footer>
     </div>
 
-    <script src="script.js?v=5"></script>
+    <script src="script.js?v=6"></script>
 </body>
 </html>

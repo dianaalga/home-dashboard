@@ -111,17 +111,28 @@ h3 {
 /* Sparkles beside the title */
 .hero-title {
   position: relative;
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-title h1 {
+  display: inline-block;
   padding-right: 34px;
 }
 
+.hero-title h1 {
+  position: relative;
+}
+
 .deco-sparkle-1 {
-  top: -6px;
+  top: -14px;
   right: 2px;
   width: 22px;
 }
 
 .deco-sparkle-2 {
-  bottom: -4px;
+  bottom: -6px;
   right: 0;
   width: 14px;
 }
@@ -165,26 +176,30 @@ h1 {
   color: #ff4fa3;
 }
 
-.loader {
-  -webkit-flex: 1;
-  flex: 1;
-  min-width: 0;
-  margin: 0 20px;
-}
+/* "next update" loading bar: one row under the departures card */
 
-.loader-labels {
+.loader {
+  -webkit-flex: none;
+  flex: none;
   display: -webkit-flex;
   display: flex;
-  white-space: nowrap;
-  -webkit-justify-content: space-between;
-  justify-content: space-between;
-  margin-bottom: 5px;
+  -webkit-align-items: center;
+  align-items: center;
+  margin: 0 2px 12px;
+}
+
+.loader-label {
   color: #d9ccff;
-  font-size: 19px;
+  font-size: 18px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .loader-bar {
+  -webkit-flex: 1;
+  flex: 1;
   height: 16px;
+  margin: 0 12px;
   padding: 2px;
   background: #140e45;
   border: 3px solid #ffffff;
@@ -622,12 +637,6 @@ h1 {
 /* Narrower landscape screens (iPad 4, Kindle Fire HDX 7"): tighten the header */
 
 @media (max-width: 1100px) {
-  .loader {
-    margin: 0 16px;
-  }
-  .loader-next {
-    visibility: hidden;
-  }
   .weather-box {
     margin-right: 12px;
   }
@@ -704,14 +713,32 @@ h1 {
   }
 }
 
+/* Medium-height landscape screens (Kindle Fire HDX 7" at 960x600): roomier
+   rows, so the extra height goes to the departures instead of the floor */
+
+@media (min-height: 560px) and (max-height: 659px) and (min-width: 900px) {
+  .hero {
+    margin-bottom: 18px;
+  }
+  .deps {
+    min-height: 204px;
+  }
+  .deps li {
+    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+  .station-name {
+    margin-bottom: 10px;
+  }
+  .loader {
+    margin-top: 4px;
+  }
+}
+
 /* Short landscape screens (Kindle Fire HDX 7" with Silk's bars showing):
    drop the extras so the departures keep room for a few rows */
 
 @media (max-height: 620px) {
-  .kicker,
-  .window-grow > .window-bar {
-    display: none;
-  }
   .deps {
     min-height: 0;
   }
@@ -723,13 +750,6 @@ h1 {
   }
   .window {
     margin-bottom: 8px;
-  }
-  .window-grow .window-screen {
-    margin-top: 10px;
-    padding-top: 10px;
-  }
-  .deco-cloud-1 {
-    top: -26px;
   }
   .station-name {
     margin-bottom: 6px;
@@ -765,14 +785,6 @@ h1 {
   .hero {
     -webkit-flex-wrap: wrap;
     flex-wrap: wrap;
-  }
-  .loader {
-    -webkit-order: 3;
-    order: 3;
-    width: 100%;
-    -webkit-flex: none;
-    flex: none;
-    margin: 12px 0 0;
   }
   .hero-title {
     -webkit-flex: 1;
