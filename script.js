@@ -243,8 +243,23 @@
     // re-fit the departure rows to the new size.
     var resizeTimer = null;
 
+    // Line the loading bar up under the first departures column, same width.
+    function alignLoader() {
+        var loader = document.getElementById('loader');
+        var column = document.getElementById('v-u');
+        if (!loader || !column) {
+            return;
+        }
+        loader.style.marginLeft = '0px';
+        var start = loader.getBoundingClientRect().left;
+        var target = column.getBoundingClientRect();
+        loader.style.width = Math.round(target.width) + 'px';
+        loader.style.marginLeft = Math.round(target.left - start) + 'px';
+    }
+
     function fitScreen() {
         document.getElementById('app').style.height = window.innerHeight + 'px';
+        alignLoader();
         var now = new Date();
         for (var i = 0; i < STOPS.length; i++) {
             renderStop(STOPS[i], now);
@@ -257,6 +272,7 @@
     }
 
     window.addEventListener('resize', onResize);
+    window.addEventListener('load', alignLoader); // once the fonts have loaded
     window.addEventListener('orientationchange', onResize);
 
     fitScreen();
