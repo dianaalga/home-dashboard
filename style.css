@@ -9,7 +9,7 @@
  *
  * Palette
  *   night      #1a1160   outline   #140e45
- *   purple     #b44be1   pink      #ff4fa3
+ *   pink       #ff4fa3
  *   lavender   #d9ccff   periwinkle #8f7cff
  *   yellow     #ffd23f   mint      #4ff0d2
  */
@@ -271,8 +271,8 @@ h1 {
   box-shadow: 7px 7px 0 #ffd23f;
 }
 
-.window-purple {
-  background: #b44be1;
+.window-pink {
+  background: #ff4fa3;
 }
 
 .window-bar {
@@ -304,7 +304,7 @@ h1 {
   margin-right: 5px;
   border: 3px solid #140e45;
   border-radius: 50%;
-  background: #ff4fa3;
+  background: #ffffff;
 }
 
 .window-dots i + i {
