@@ -12,6 +12,9 @@
     var API = 'https://v6.vbb.transport.rest';
     var REFRESH_MS = 60 * 1000;
     var MAX_PER_COLUMN = 4;
+    var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var lastRefresh = new Date().getTime();
 
     // Each stop is fetched once. Its departures are shared between the
     // columns, each column keeping one line and (optionally) some directions.
@@ -149,7 +152,7 @@
             for (var i = 0; i < stop.columns.length; i++) {
                 renderColumn(stop.columns[i], departures, now);
             }
-            document.getElementById('updated').innerHTML = 'Updated ' + formatTime(now);
+            document.getElementById('updated').innerHTML = 'updated ' + formatTime(now);
         }, function (error) {
             if (window.console) {
                 console.log('Stop ' + stop.id + ': ' + error.message);
@@ -159,17 +162,25 @@
     }
 
     function refresh() {
+        lastRefresh = new Date().getTime();
         for (var i = 0; i < STOPS.length; i++) {
             loadStop(STOPS[i]);
         }
     }
 
-    function tickClock() {
-        document.getElementById('clock').innerHTML = formatTime(new Date());
+    function tick() {
+        var now = new Date();
+        document.getElementById('clock').innerHTML = formatTime(now);
+        document.getElementById('date').innerHTML =
+            DAYS[now.getDay()] + ' ' + now.getDate() + ' ' + MONTHS[now.getMonth()];
+
+        var progress = (now.getTime() - lastRefresh) / REFRESH_MS;
+        document.getElementById('refresh-bar').style.width =
+            Math.min(100, Math.max(0, progress * 100)) + '%';
     }
 
-    tickClock();
     refresh();
-    setInterval(tickClock, 10 * 1000);
+    tick();
+    setInterval(tick, 1000);
     setInterval(refresh, REFRESH_MS);
 })();

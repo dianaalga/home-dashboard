@@ -4,68 +4,103 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1a1160">
     <title>Home Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="page">
-        <header class="topbar">
-            <h1>Home Dashboard</h1>
-            <div class="topbar-right">
+        <img class="deco deco-cloud-1" src="img/cloud.svg" alt="">
+        <img class="deco deco-sparkle-1" src="img/sparkle.svg" alt="">
+        <img class="deco deco-sparkle-2" src="img/sparkle-pink.svg" alt="">
+
+        <header class="hero">
+            <div class="hero-title">
+                <p class="kicker">welcome home, player 1</p>
+                <h1>Home <span class="h1-pink">Dashboard</span></h1>
+            </div>
+            <div class="clock-box">
                 <div class="clock" id="clock">--:--</div>
-                <div class="updated" id="updated"></div>
+                <div class="date" id="date"></div>
             </div>
         </header>
 
-        <section class="card" id="bvg">
-            <h2 class="card-title">BVG Departures</h2>
+        <div class="loader">
+            <span class="loader-label">next update</span>
+            <div class="loader-bar"><div class="loader-fill" id="refresh-bar"></div></div>
+            <span class="loader-label" id="updated">loading...</span>
+        </div>
 
-            <div class="station">
-                <h3 class="station-name">Lindenstraße</h3>
-                <div class="columns">
-                    <div class="column">
-                        <div class="column-head"><span class="badge badge-bus">248</span><span class="towards">to Alexanderplatz</span></div>
-                        <ul class="deps" id="v-u"></ul>
-                    </div>
-                    <div class="column">
-                        <div class="column-head"><span class="badge badge-bus">M29</span><span class="towards">to Roseneck</span></div>
-                        <ul class="deps" id="h-l"></ul>
-                    </div>
-                    <div class="column">
-                        <div class="column-head"><span class="badge badge-bus">248</span><span class="towards">to Südkreuz</span></div>
-                        <ul class="deps" id="v-d"></ul>
-                    </div>
-                    <div class="column">
-                        <div class="column-head"><span class="badge badge-bus">M29</span><span class="towards">to Hermannplatz</span></div>
-                        <ul class="deps" id="h-r"></ul>
+        <section class="window window-purple" id="bvg">
+            <div class="window-bar">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <h2>BVG Departures</h2>
+            </div>
+            <div class="window-screen">
+                <div class="station">
+                    <h3 class="station-name">Lindenstraße</h3>
+                    <div class="columns">
+                        <div class="column">
+                            <div class="column-head"><span class="badge badge-bus">248</span><span class="towards">to Alexanderplatz</span></div>
+                            <ul class="deps" id="v-u"></ul>
+                        </div>
+                        <div class="column">
+                            <div class="column-head"><span class="badge badge-bus">M29</span><span class="towards">to Roseneck</span></div>
+                            <ul class="deps" id="h-l"></ul>
+                        </div>
+                        <div class="column">
+                            <div class="column-head"><span class="badge badge-bus">248</span><span class="towards">to Südkreuz</span></div>
+                            <ul class="deps" id="v-d"></ul>
+                        </div>
+                        <div class="column">
+                            <div class="column-head"><span class="badge badge-bus">M29</span><span class="towards">to Hermannplatz</span></div>
+                            <ul class="deps" id="h-r"></ul>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="station">
-                <h3 class="station-name">Checkpoint Charlie</h3>
-                <div class="columns">
-                    <div class="column column-wide">
-                        <div class="column-head"><span class="badge badge-u6">U6</span><span class="towards">both directions</span></div>
-                        <ul class="deps" id="u6"></ul>
+                <div class="station">
+                    <h3 class="station-name">Checkpoint Charlie</h3>
+                    <div class="columns">
+                        <div class="column column-wide">
+                            <div class="column-head"><span class="badge badge-u6">U6</span><span class="towards">both directions</span></div>
+                            <ul class="deps" id="u6"></ul>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="card" id="weather">
-            <h2 class="card-title">Weather</h2>
-            <div class="columns">
-                <div class="column column-half">
-                    <div class="tile">Temperature</div>
-                </div>
-                <div class="column column-half">
-                    <div class="tile">Rain</div>
+        <section class="window window-pink" id="weather">
+            <img class="deco deco-cloud-2" src="img/cloud.svg" alt="">
+            <div class="window-bar">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <h2>Weather</h2>
+            </div>
+            <div class="window-screen">
+                <div class="columns">
+                    <div class="column column-half">
+                        <div class="tile">
+                            <div class="tile-title">Temperature</div>
+                            <div class="tile-note">coming soon...</div>
+                        </div>
+                    </div>
+                    <div class="column column-half">
+                        <div class="tile">
+                            <div class="tile-title">Rain</div>
+                            <div class="tile-note">coming soon...</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
     </div>
+
+    <footer class="ground">
+        <div class="bus-track"><img class="bus" src="img/bus.svg" alt=""></div>
+    </footer>
 
     <script src="script.js"></script>
 </body>
