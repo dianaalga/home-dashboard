@@ -1,43 +1,550 @@
-body {
-  font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-  background-color: #fae7d8;
-  color: #2f365f;
-  text-align: center;
+/*
+ * Whimsical pixel theme.
+ *
+ * Kept to CSS that old WebKit understands (iOS 10 Safari on the iPad 4,
+ * Silk on the Kindle Fire HDX): flexbox and animations with -webkit-
+ * prefixes, WOFF fonts, no CSS grid, no custom properties, no flex "gap".
+ *
+ * Palette
+ *   night      #1a1160   outline   #140e45
+ *   purple     #b44be1   pink      #ff4fa3   light pink #ffb3d9
+ *   lavender   #d9ccff   periwinkle #8f7cff
+ *   yellow     #ffd23f   mint      #4ff0d2
+ */
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("fonts/press-start-2p.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "VT323";
+  src: url("fonts/vt323.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+*,
+*:before,
+*:after {
   box-sizing: border-box;
-  font-size: 1.1rem;
-}
-h1{
-  padding-top: 10px;
-}
-.maincontent{
-  height: 85vh;
-}
-section{
-  /* border: 3px dotted green; */
-  background-color: #f88f8eb7;
-}
-#bvg{
-  min-height: 450px;
 }
 
-#card{
-  /* border: 3px dotted red; */
-  color: #6d76a6;
- 
-}
-#station1{
-  margin-bottom: 50px;  
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
-.busstop{
-  margin: 3px 0px;  
-  color: #6d76a6;
+body {
+  margin: 0;
+  background: #1a1160 url("img/sky.svg") repeat;
+  background-size: 192px 192px;
+  color: #ffffff;
+  font-family: "VT323", "Courier New", monospace;
+  font-size: 22px;
+  line-height: 1.2;
+  overflow-x: hidden;
 }
 
-.bd{
-  color: #2f365f;
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-*{
-  /* border: 1px dotted red; */
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-weight: normal;
+  text-transform: uppercase;
+}
+
+.page {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 8px;
+}
+
+/* Decorations */
+
+.deco {
+  position: absolute;
+  pointer-events: none;
+}
+
+.deco-cloud-1 {
+  top: 58px;
+  left: 40%;
+  width: 140px;
+}
+
+.deco-cloud-2 {
+  top: -38px;
+  right: -26px;
+  width: 140px;
+  z-index: 2;
+}
+
+.deco-sparkle-1 {
+  top: 26px;
+  left: 37%;
+  width: 28px;
+}
+
+.deco-sparkle-2 {
+  top: 40px;
+  left: 58%;
+  width: 20px;
+}
+
+/* Header */
+
+.hero {
+  position: relative;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  color: #4ff0d2;
+  font-size: 22px;
+}
+
+.kicker:before {
+  content: "\2605  ";
+  color: #ffd23f;
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 1.3;
+  color: #ffffff;
+  text-shadow: 4px 4px 0 #140e45;
+}
+
+.h1-pink {
+  display: block;
+  color: #ffb3d9;
+}
+
+.clock-box {
+  padding: 12px 18px 10px;
+  background: #ffd23f;
+  border: 4px solid #140e45;
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 #0b0733;
+  color: #140e45;
+  text-align: center;
+}
+
+.clock {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.date {
+  margin-top: 8px;
+  font-size: 22px;
+  text-transform: uppercase;
+}
+
+/* "next update" loading bar */
+
+.loader {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.loader-label {
+  color: #d9ccff;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.loader-bar {
+  -webkit-flex: 1;
+  flex: 1;
+  height: 18px;
+  margin: 0 12px;
+  padding: 2px;
+  background: #140e45;
+  border: 3px solid #ffffff;
+  border-radius: 4px;
+}
+
+.loader-fill {
+  width: 0;
+  height: 100%;
+  background: #ff4fa3;
+  border-radius: 1px;
+}
+
+/* Windows (the cards) */
+
+.window {
+  position: relative;
+  margin-bottom: 30px;
+  border: 4px solid #140e45;
+  border-radius: 16px;
+  box-shadow: 8px 8px 0 #0b0733;
+}
+
+.window-purple {
+  background: #b44be1;
+}
+
+.window-pink {
+  background: #ff7ac0;
+}
+
+.window-bar {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.window-bar h2 {
+  font-size: 14px;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #140e45;
+}
+
+.window-dots {
+  margin-right: 14px;
+  white-space: nowrap;
+}
+
+.window-dots i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  border: 3px solid #140e45;
+  border-radius: 50%;
+  background: #ff4fa3;
+}
+
+.window-dots i + i {
+  background: #ffd23f;
+}
+
+.window-dots i + i + i {
+  background: #4ff0d2;
+}
+
+.window-screen {
+  margin: 0 12px 12px;
+  padding: 18px 18px 4px;
+  border: 4px solid #140e45;
+  border-radius: 10px;
+}
+
+.window-purple .window-screen {
+  background: #1d1466;
+}
+
+.window-pink .window-screen {
+  background: #ffe0f0;
+  color: #140e45;
+}
+
+/* Stations and columns */
+
+.station {
+  margin-bottom: 10px;
+}
+
+.station-name {
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #4ff0d2;
+}
+
+.station-name:before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 10px;
+  vertical-align: -1px;
+  background: url("img/sparkle.svg") no-repeat;
+  background-size: 14px 14px;
+}
+
+/* 4 across on wide screens, 2 on tablets in portrait, 1 on phones */
+.columns {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin: 0 -8px;
+}
+
+.column {
+  width: 25%;
+  padding: 0 8px;
+  margin-bottom: 16px;
+}
+
+.column-half {
+  width: 50%;
+}
+
+.column-wide {
+  width: 100%;
+}
+
+.column-head {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 52px;
+  margin-right: 10px;
+  padding: 5px 6px 4px;
+  border: 3px solid #140e45;
+  border-radius: 6px;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 11px;
+  text-align: center;
+}
+
+.badge-bus {
+  background: #ff4fa3;
+  color: #ffffff;
+}
+
+.badge-u6 {
+  background: #8f7cff;
+  color: #ffffff;
+}
+
+.towards {
+  color: #d9ccff;
+  font-size: 20px;
+}
+
+/* Departure rows */
+
+.deps li {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: baseline;
+  align-items: baseline;
+  margin-bottom: 8px;
+  padding: 6px 12px;
+  background: #2e2390;
+  border-radius: 8px;
+}
+
+.dep-in {
+  min-width: 74px;
+  color: #ffd23f;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.dep-dir {
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  padding: 0 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #d9ccff;
+  font-size: 20px;
+}
+
+.dep-time {
+  color: #4ff0d2;
+  font-size: 22px;
+}
+
+.deps li.dep-soon .dep-in {
+  color: #ff4fa3;
+}
+
+.deps li.dep-cancelled {
+  opacity: 0.5;
+}
+
+.deps li.dep-cancelled .dep-in,
+.deps li.dep-cancelled .dep-time {
+  color: #d9ccff;
+  text-decoration: line-through;
+}
+
+.deps li.dep-empty {
+  display: block;
+  background: none;
+  padding-left: 0;
+  color: #d9ccff;
+  font-size: 20px;
+}
+
+@media (max-width: 900px) {
+  .column {
+    width: 50%;
+  }
+  .column-wide {
+    width: 100%;
+  }
+}
+
+/* Bus columns are narrow: put the direction on its own line */
+.column .deps li {
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+.column .dep-dir {
+  -webkit-order: 3;
+  order: 3;
+  -webkit-flex: none;
+  flex: none;
+  width: 100%;
+  padding: 2px 0 0;
+}
+.column-wide .deps li,
+.column-half .deps li {
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+}
+.column-wide .dep-dir,
+.column-half .dep-dir {
+  -webkit-order: 0;
+  order: 0;
+  -webkit-flex: 1;
+  flex: 1;
+  width: auto;
+  padding: 0 8px;
+}
+
+@media (max-width: 900px) {
+  .deco-cloud-1,
+  .deco-sparkle-1 {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 20px 14px 8px;
+  }
+  .column,
+  .column-half {
+    width: 100%;
+  }
+  h1 {
+    font-size: 20px;
+  }
+  .clock {
+    font-size: 24px;
+  }
+  .deco-sparkle-1,
+  .deco-sparkle-2 {
+    display: none;
+  }
+}
+
+/* Weather placeholders */
+
+.tile {
+  padding: 22px 16px;
+  background: #d9ccff;
+  border: 3px solid #140e45;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.tile-title {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.tile-note {
+  margin-top: 10px;
+  color: #5a45d6;
+}
+
+/* Brick floor with a little bus driving across */
+
+.ground {
+  position: relative;
+  height: 92px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.ground:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  background: url("img/bricks.svg") repeat-x;
+  background-size: 64px 36px;
+  border-top: 4px solid #140e45;
+}
+
+.bus-track {
+  position: absolute;
+  left: 0;
+  bottom: 40px;
+  width: calc(100% + 120px);
+  -webkit-animation: drive 40s linear infinite;
+  animation: drive 40s linear infinite;
+}
+
+.bus {
+  display: block;
+  width: 112px;
+  height: 52px;
+  margin-left: -120px;
+}
+
+@-webkit-keyframes drive {
+  from { -webkit-transform: translateX(0); transform: translateX(0); }
+  to { -webkit-transform: translateX(100%); transform: translateX(100%); }
+}
+
+@keyframes drive {
+  from { -webkit-transform: translateX(0); transform: translateX(0); }
+  to { -webkit-transform: translateX(100%); transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bus-track {
+    -webkit-animation: none;
+    animation: none;
+    left: 24px;
+  }
+  .bus {
+    margin-left: 0;
+  }
 }

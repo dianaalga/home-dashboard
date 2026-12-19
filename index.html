@@ -1,46 +1,107 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <title>Home-Dashboard</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1a1160">
+    <title>Home Dashboard</title>
     <link rel="stylesheet" href="style.css">
-
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
-    <h1>HOME DASHBOARD</h1>
-    <canvas id="weatherChart" width="600" height="300"></canvas>
-    <div class="maincontent container">
-    <section id="bvg" class="">
-        <h3>BVG DEPARTURES</h3>
-        <div id="card" class="container"><h2>Lindenstraße</h2>
-            <div id="station1" class="row">
-                <div class="busstop col-lg-3" id="v-u">248 Up</div>
-                <div class="busstop col-lg-3" id="h-l">M29 Left</div>
-                <div class="busstop col-lg-3" id="v-d">248 Down</div>
-                <div class="busstop col-lg-3" id="h-r">M29 Right</div>
+    <div class="page">
+        <img class="deco deco-cloud-1" src="img/cloud.svg" alt="">
+        <img class="deco deco-sparkle-1" src="img/sparkle.svg" alt="">
+        <img class="deco deco-sparkle-2" src="img/sparkle-pink.svg" alt="">
+
+        <header class="hero">
+            <div class="hero-title">
+                <p class="kicker">welcome home, player 1</p>
+                <h1>Home <span class="h1-pink">Dashboard</span></h1>
             </div>
-            <div id="station2" class="col-lg-12">
-                <h2>Checkpoint Charlie</h2>
+            <div class="clock-box">
+                <div class="clock" id="clock">--:--</div>
+                <div class="date" id="date"></div>
             </div>
+        </header>
+
+        <div class="loader">
+            <span class="loader-label">next update</span>
+            <div class="loader-bar"><div class="loader-fill" id="refresh-bar"></div></div>
+            <span class="loader-label" id="updated">loading...</span>
         </div>
-    </section>
-<br>
-    <section id="weather" class="container">
-        <h3>WEATHER</h3>
-        <div class="row">
-            <div class="col-lg-6">
-                Temperature
+
+        <section class="window window-purple" id="bvg">
+            <div class="window-bar">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <h2>BVG Departures</h2>
             </div>
-            <div class="col-lg-6">
-                Rain
+            <div class="window-screen">
+                <div class="station">
+                    <h3 class="station-name">Lindenstraße</h3>
+                    <div class="columns">
+                        <div class="column">
+                            <div class="column-head"><span class="badge badge-bus">248</span><span class="towards">to Alexanderplatz</span></div>
+                            <ul class="deps" id="v-u"></ul>
+                        </div>
+                        <div class="column">
+                            <div class="column-head"><span class="badge badge-bus">M29</span><span class="towards">to Roseneck</span></div>
+                            <ul class="deps" id="h-l"></ul>
+                        </div>
+                        <div class="column">
+                            <div class="column-head"><span class="badge badge-bus">248</span><span class="towards">to Südkreuz</span></div>
+                            <ul class="deps" id="v-d"></ul>
+                        </div>
+                        <div class="column">
+                            <div class="column-head"><span class="badge badge-bus">M29</span><span class="towards">to Hermannplatz</span></div>
+                            <ul class="deps" id="h-r"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="station">
+                    <h3 class="station-name">Checkpoint Charlie</h3>
+                    <div class="columns">
+                        <div class="column column-wide">
+                            <div class="column-head"><span class="badge badge-u6">U6</span><span class="towards">both directions</span></div>
+                            <ul class="deps" id="u6"></ul>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <section class="window window-pink" id="weather">
+            <img class="deco deco-cloud-2" src="img/cloud.svg" alt="">
+            <div class="window-bar">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <h2>Weather</h2>
+            </div>
+            <div class="window-screen">
+                <div class="columns">
+                    <div class="column column-half">
+                        <div class="tile">
+                            <div class="tile-title">Temperature</div>
+                            <div class="tile-note">coming soon...</div>
+                        </div>
+                    </div>
+                    <div class="column column-half">
+                        <div class="tile">
+                            <div class="tile-title">Rain</div>
+                            <div class="tile-note">coming soon...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
+
+    <footer class="ground">
+        <div class="bus-track"><img class="bus" src="img/bus.svg" alt=""></div>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
