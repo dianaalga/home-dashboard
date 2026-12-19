@@ -5,6 +5,11 @@ A small, whimsical pixel-style wall dashboard for home: BVG departures near Lind
 Plain HTML, CSS and ES5 JavaScript with no build step and no libraries. Open `index.html` in a browser.
 Departures come from the [VBB transport.rest API](https://v6.vbb.transport.rest) and refresh every minute.
 
+The layout is made to fit one landscape tablet screen with no scrolling: each column shows as many departures as fit.
+In portrait the page stacks and scrolls instead. On the iPad, "Add to Home Screen" gives the most room.
+
+When you change `style.css` or `script.js`, bump the `?v=` number on their links in `index.html` so devices fetch the new files.
+
 Kept compatible with old tablets (iPad 4 on iOS 10, Silk on the Kindle Fire HDX):
 no `fetch`, arrow functions, template literals or `String.includes` in the JS, and no CSS grid or custom properties.
 

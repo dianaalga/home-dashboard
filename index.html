@@ -8,18 +8,22 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#1a1160">
     <title>Home Dashboard</title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-    <div class="page">
-        <img class="deco deco-cloud-1" src="img/cloud.svg" alt="">
-        <img class="deco deco-sparkle-1" src="img/sparkle.svg" alt="">
-        <img class="deco deco-sparkle-2" src="img/sparkle-pink.svg" alt="">
-
+    <div class="app" id="app">
         <header class="hero">
+            <img class="deco deco-sparkle-1" src="img/sparkle.svg" alt="">
             <div class="hero-title">
                 <p class="kicker">welcome home, player 1</p>
                 <h1>Home <span class="h1-pink">Dashboard</span></h1>
+            </div>
+            <div class="loader">
+                <div class="loader-labels">
+                    <span>next update</span>
+                    <span id="updated">loading...</span>
+                </div>
+                <div class="loader-bar"><div class="loader-fill" id="refresh-bar"></div></div>
             </div>
             <div class="clock-box">
                 <div class="clock" id="clock">--:--</div>
@@ -27,46 +31,47 @@
             </div>
         </header>
 
-        <div class="loader">
-            <span class="loader-label">next update</span>
-            <div class="loader-bar"><div class="loader-fill" id="refresh-bar"></div></div>
-            <span class="loader-label" id="updated">loading...</span>
-        </div>
-
-        <section class="window window-purple" id="bvg">
+        <section class="window window-purple window-grow" id="bvg">
+            <img class="deco deco-cloud-1" src="img/cloud.svg" alt="">
             <div class="window-bar">
                 <span class="window-dots"><i></i><i></i><i></i></span>
                 <h2>BVG Departures</h2>
             </div>
             <div class="window-screen">
-                <div class="station">
-                    <h3 class="station-name">Lindenstraße</h3>
-                    <div class="columns">
-                        <div class="column">
-                            <div class="column-head"><span class="badge badge-bus">248</span><span class="towards">to Alexanderplatz</span></div>
-                            <ul class="deps" id="v-u"></ul>
-                        </div>
-                        <div class="column">
-                            <div class="column-head"><span class="badge badge-bus">M29</span><span class="towards">to Roseneck</span></div>
-                            <ul class="deps" id="h-l"></ul>
-                        </div>
-                        <div class="column">
-                            <div class="column-head"><span class="badge badge-bus">248</span><span class="towards">to Südkreuz</span></div>
-                            <ul class="deps" id="v-d"></ul>
-                        </div>
-                        <div class="column">
-                            <div class="column-head"><span class="badge badge-bus">M29</span><span class="towards">to Hermannplatz</span></div>
-                            <ul class="deps" id="h-r"></ul>
+                <div class="stations">
+                    <div class="station station-4">
+                        <h3 class="station-name">Lindenstraße</h3>
+                        <div class="columns">
+                            <div class="column">
+                                <div class="column-head"><span class="badge badge-bus">248</span><span class="towards">Alexanderplatz</span></div>
+                                <ul class="deps" id="v-u"></ul>
+                            </div>
+                            <div class="column">
+                                <div class="column-head"><span class="badge badge-bus">M29</span><span class="towards">Roseneck</span></div>
+                                <ul class="deps" id="h-l"></ul>
+                            </div>
+                            <div class="column">
+                                <div class="column-head"><span class="badge badge-bus">248</span><span class="towards">Südkreuz</span></div>
+                                <ul class="deps" id="v-d"></ul>
+                            </div>
+                            <div class="column">
+                                <div class="column-head"><span class="badge badge-bus">M29</span><span class="towards">Hermannplatz</span></div>
+                                <ul class="deps" id="h-r"></ul>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="station">
-                    <h3 class="station-name">Checkpoint Charlie</h3>
-                    <div class="columns">
-                        <div class="column column-wide">
-                            <div class="column-head"><span class="badge badge-u6">U6</span><span class="towards">both directions</span></div>
-                            <ul class="deps" id="u6"></ul>
+                    <div class="station station-2">
+                        <h3 class="station-name">Checkpoint Charlie</h3>
+                        <div class="columns">
+                            <div class="column">
+                                <div class="column-head"><span class="badge badge-u6">U6</span><span class="towards">Alt-Tegel</span></div>
+                                <ul class="deps" id="u6-north"></ul>
+                            </div>
+                            <div class="column">
+                                <div class="column-head"><span class="badge badge-u6">U6</span><span class="towards">Alt-Mariendorf</span></div>
+                                <ul class="deps" id="u6-south"></ul>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -78,30 +83,24 @@
             <div class="window-bar">
                 <span class="window-dots"><i></i><i></i><i></i></span>
                 <h2>Weather</h2>
-            </div>
-            <div class="window-screen">
-                <div class="columns">
-                    <div class="column column-half">
-                        <div class="tile">
-                            <div class="tile-title">Temperature</div>
-                            <div class="tile-note">coming soon...</div>
-                        </div>
+                <div class="weather-tiles">
+                    <div class="tile">
+                        <span class="tile-title">Temperature</span>
+                        <span class="tile-note">coming soon...</span>
                     </div>
-                    <div class="column column-half">
-                        <div class="tile">
-                            <div class="tile-title">Rain</div>
-                            <div class="tile-note">coming soon...</div>
-                        </div>
+                    <div class="tile">
+                        <span class="tile-title">Rain</span>
+                        <span class="tile-note">coming soon...</span>
                     </div>
                 </div>
             </div>
         </section>
+
+        <footer class="ground">
+            <div class="bus-track"><img class="bus" src="img/bus.svg" alt=""></div>
+        </footer>
     </div>
 
-    <footer class="ground">
-        <div class="bus-track"><img class="bus" src="img/bus.svg" alt=""></div>
-    </footer>
-
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>
