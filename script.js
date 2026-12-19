@@ -1,5 +1,5 @@
 /*
- * Home dashboard: BVG departures.
+ * Home dashboard: BVG departures and the weather.
  *
  * The page is laid out to fit one landscape screen. Each column gets as many
  * departures as fit its height; rows that would be cut off are hidden.
@@ -226,6 +226,40 @@
             Math.min(100, Math.max(0, progress * 100)) + '%';
     }
 
+    /* Weather (Open-Meteo): today's high, low and highest chance of rain. */
+
+    var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast' +
+        '?latitude=52.5244&longitude=13.4105' +
+        '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
+        '&forecast_days=1&timezone=Europe%2FBerlin';
+    var WEATHER_REFRESH_MS = 15 * 60 * 1000;
+
+    function formatDegrees(value) {
+        var rounded = Math.round(value);
+        return (rounded === 0 ? 0 : rounded) + '\u00b0'; // avoid "-0°"
+    }
+
+    function firstValue(list) {
+        return list && typeof list[0] === 'number' ? list[0] : null;
+    }
+
+    function loadWeather() {
+        getJSON(WEATHER_URL, function (data) {
+            var daily = (data && data.daily) || {};
+            var high = firstValue(daily.temperature_2m_max);
+            var low = firstValue(daily.temperature_2m_min);
+            var rain = firstValue(daily.precipitation_probability_max);
+            document.getElementById('wx-high').innerHTML = high === null ? '--' : formatDegrees(high);
+            document.getElementById('wx-low').innerHTML = low === null ? '--' : formatDegrees(low);
+            document.getElementById('wx-rain').innerHTML = rain === null ? '--' : Math.round(rain) + '%';
+        }, function (error) {
+            // Keep the last values on screen; they're still today's.
+            if (window.console) {
+                console.log('Weather: ' + error.message);
+            }
+        });
+    }
+
     // Make the dashboard exactly as tall as the visible screen. 100vh includes
     // the browser bars on old iOS, so measure instead. After a rotation,
     // re-fit the departure rows to the new size.
@@ -249,7 +283,9 @@
 
     fitScreen();
     refresh();
+    loadWeather();
     tick();
+    setInterval(loadWeather, WEATHER_REFRESH_MS);
     setInterval(tick, 1000);
     setInterval(refresh, REFRESH_MS);
 })();

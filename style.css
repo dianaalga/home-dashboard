@@ -120,12 +120,6 @@ h3 {
   width: 112px;
 }
 
-.deco-cloud-2 {
-  top: -16px;
-  right: -10px;
-  width: 84px;
-}
-
 /* Header: title, loading bar and clock on one row */
 
 .hero {
@@ -163,7 +157,7 @@ h1 {
   -webkit-flex: 1;
   flex: 1;
   min-width: 0;
-  margin: 0 22px;
+  margin: 0 20px;
 }
 
 .loader-labels {
@@ -189,6 +183,46 @@ h1 {
   height: 100%;
   background: #ff4fa3;
   border-radius: 1px;
+}
+
+/* Weather: today's high, low and chance of rain, next to the clock */
+
+.weather-box {
+  display: -webkit-flex;
+  display: flex;
+  margin-right: 14px;
+  padding: 7px 4px 6px;
+  background: #ff7ac0;
+  border: 4px solid #140e45;
+  border-radius: 10px;
+  box-shadow: 5px 5px 0 #0b0733;
+}
+
+.wx {
+  padding: 0 9px;
+  text-align: center;
+}
+
+.wx + .wx {
+  border-left: 2px dashed #b44be1;
+}
+
+.wx-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 17px;
+  line-height: 1;
+  color: #140e45;
+}
+
+.wx-value {
+  display: block;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 16px;
+  line-height: 1;
+  white-space: nowrap;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #140e45;
 }
 
 .clock-box {
@@ -472,44 +506,6 @@ h1 {
   font-size: 17px;
 }
 
-/* Weather: a slim strip for now */
-
-.weather-tiles {
-  -webkit-flex: 1;
-  flex: 1;
-  display: -webkit-flex;
-  display: flex;
-  margin-left: 16px;
-}
-
-.tile {
-  -webkit-flex: 1;
-  flex: 1;
-  margin-right: 10px;
-  padding: 5px 12px;
-  background: #d9ccff;
-  border: 3px solid #140e45;
-  border-radius: 8px;
-  color: #140e45;
-  white-space: nowrap;
-}
-
-.tile:last-child {
-  margin-right: 70px; /* leave room for the cloud */
-}
-
-.tile-title {
-  margin-right: 10px;
-  font-family: "Press Start 2P", "Courier New", monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-}
-
-.tile-note {
-  color: #5a45d6;
-  font-size: 18px;
-}
-
 /* Brick floor with a little bus driving across */
 
 .ground {
@@ -565,6 +561,51 @@ h1 {
   }
   .bus {
     margin-left: 0;
+  }
+}
+
+/* Short landscape screens (Kindle Fire HDX 7" with Silk's bars showing):
+   drop the extras so the departures keep room for a few rows */
+
+@media (max-height: 620px) {
+  .kicker,
+  .window-grow > .window-bar {
+    display: none;
+  }
+  .app {
+    padding-top: 8px;
+  }
+  .hero {
+    margin-bottom: 10px;
+  }
+  .window {
+    margin-bottom: 8px;
+  }
+  .window-grow .window-screen {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .deco-cloud-1 {
+    top: -26px;
+  }
+  .station-name {
+    margin-bottom: 6px;
+  }
+  .column-head {
+    margin-bottom: 6px;
+  }
+  .towards {
+    margin-top: 2px;
+  }
+  .ground {
+    height: 34px;
+  }
+  .ground:after {
+    height: 10px;
+    background-position: 0 -4px;
+  }
+  .bus-track {
+    bottom: 10px;
   }
 }
 
@@ -645,8 +686,5 @@ h1 {
     flex: none;
     width: 50%;
     margin-bottom: 10px;
-  }
-  .weather-tiles {
-    display: none;
   }
 }

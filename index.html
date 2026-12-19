@@ -8,7 +8,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#1a1160">
     <title>Home Dashboard</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
     <div class="app" id="app">
@@ -24,6 +24,11 @@
                     <span id="updated">loading...</span>
                 </div>
                 <div class="loader-bar"><div class="loader-fill" id="refresh-bar"></div></div>
+            </div>
+            <div class="weather-box" id="weather" title="Today in Berlin">
+                <div class="wx"><span class="wx-label">high</span><span class="wx-value" id="wx-high">--</span></div>
+                <div class="wx"><span class="wx-label">low</span><span class="wx-value" id="wx-low">--</span></div>
+                <div class="wx"><span class="wx-label">rain</span><span class="wx-value" id="wx-rain">--</span></div>
             </div>
             <div class="clock-box">
                 <div class="clock" id="clock">--:--</div>
@@ -78,29 +83,11 @@
             </div>
         </section>
 
-        <section class="window window-pink" id="weather">
-            <img class="deco deco-cloud-2" src="img/cloud.svg" alt="">
-            <div class="window-bar">
-                <span class="window-dots"><i></i><i></i><i></i></span>
-                <h2>Weather</h2>
-                <div class="weather-tiles">
-                    <div class="tile">
-                        <span class="tile-title">Temperature</span>
-                        <span class="tile-note">coming soon...</span>
-                    </div>
-                    <div class="tile">
-                        <span class="tile-title">Rain</span>
-                        <span class="tile-note">coming soon...</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <footer class="ground">
             <div class="bus-track"><img class="bus" src="img/bus.svg" alt=""></div>
         </footer>
     </div>
 
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
 </body>
 </html>
