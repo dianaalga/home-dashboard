@@ -9,7 +9,7 @@
  *
  * Palette
  *   night      #1a1160   outline   #140e45
- *   purple     #b44be1   pink      #ff4fa3   light pink #ffb3d9
+ *   purple     #b44be1   pink      #ff4fa3
  *   lavender   #d9ccff   periwinkle #8f7cff
  *   yellow     #ffd23f   mint      #4ff0d2
  */
@@ -84,15 +84,15 @@ h3 {
 }
 
 .hero,
-.window,
-.ground {
+.window {
   -webkit-flex: none;
   flex: none;
 }
 
+/* Sized by its content (4 rows), but allowed to shrink on short screens */
 .window-grow {
-  -webkit-flex: 1;
-  flex: 1;
+  -webkit-flex: 0 1 auto;
+  flex: 0 1 auto;
   min-height: 0;
   display: -webkit-flex;
   display: flex;
@@ -108,10 +108,22 @@ h3 {
   z-index: 2;
 }
 
+/* Sparkles beside the title */
+.hero-title {
+  position: relative;
+  padding-right: 34px;
+}
+
 .deco-sparkle-1 {
-  top: 0;
-  left: 236px;
-  width: 20px;
+  top: -6px;
+  right: 2px;
+  width: 22px;
+}
+
+.deco-sparkle-2 {
+  bottom: -4px;
+  right: 0;
+  width: 14px;
 }
 
 .deco-cloud-1 {
@@ -128,13 +140,13 @@ h3 {
   display: flex;
   -webkit-align-items: center;
   align-items: center;
-  margin-bottom: 14px;
+  margin: 6px 0 22px;
 }
 
 .kicker {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   color: #4ff0d2;
-  font-size: 18px;
+  font-size: 21px;
 }
 
 .kicker:before {
@@ -143,14 +155,14 @@ h3 {
 }
 
 h1 {
-  font-size: 18px;
+  font-size: 22px;
   white-space: nowrap;
   color: #ffffff;
   text-shadow: 3px 3px 0 #140e45;
 }
 
 .h1-pink {
-  color: #ffb3d9;
+  color: #ff4fa3;
 }
 
 .loader {
@@ -163,11 +175,12 @@ h1 {
 .loader-labels {
   display: -webkit-flex;
   display: flex;
+  white-space: nowrap;
   -webkit-justify-content: space-between;
   justify-content: space-between;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
   color: #d9ccff;
-  font-size: 17px;
+  font-size: 19px;
 }
 
 .loader-bar {
@@ -192,10 +205,10 @@ h1 {
   display: flex;
   margin-right: 14px;
   padding: 7px 4px 6px;
-  background: #ff7ac0;
+  background: #ff4fa3;
   border: 4px solid #140e45;
   border-radius: 10px;
-  box-shadow: 5px 5px 0 #0b0733;
+  box-shadow: 5px 5px 0 #ffd23f;
 }
 
 .wx {
@@ -204,13 +217,13 @@ h1 {
 }
 
 .wx + .wx {
-  border-left: 2px dashed #b44be1;
+  border-left: 2px dashed #140e45;
 }
 
 .wx-label {
   display: block;
-  margin-bottom: 4px;
-  font-size: 17px;
+  margin-bottom: 6px;
+  font-size: 19px;
   line-height: 1;
   color: #140e45;
 }
@@ -218,7 +231,7 @@ h1 {
 .wx-value {
   display: block;
   font-family: "Press Start 2P", "Courier New", monospace;
-  font-size: 16px;
+  font-size: 20px;
   line-height: 1;
   white-space: nowrap;
   color: #ffffff;
@@ -237,13 +250,13 @@ h1 {
 
 .clock {
   font-family: "Press Start 2P", "Courier New", monospace;
-  font-size: 24px;
+  font-size: 30px;
   line-height: 1;
 }
 
 .date {
-  margin-top: 5px;
-  font-size: 18px;
+  margin-top: 7px;
+  font-size: 20px;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -255,15 +268,11 @@ h1 {
   margin-bottom: 14px;
   border: 4px solid #140e45;
   border-radius: 14px;
-  box-shadow: 6px 6px 0 #0b0733;
+  box-shadow: 7px 7px 0 #ffd23f;
 }
 
 .window-purple {
   background: #b44be1;
-}
-
-.window-pink {
-  background: #ff7ac0;
 }
 
 .window-bar {
@@ -307,8 +316,8 @@ h1 {
 }
 
 .window-screen {
-  -webkit-flex: 1;
-  flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
   min-height: 0;
   display: -webkit-flex;
   display: flex;
@@ -372,8 +381,8 @@ h1 {
 }
 
 .columns {
-  -webkit-flex: 1;
-  flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
   min-height: 0;
   display: -webkit-flex;
   display: flex;
@@ -415,7 +424,7 @@ h1 {
 
 .towards:before {
   content: "\2192  ";
-  color: #ffb3d9;
+  color: #ff4fa3;
 }
 
 .badge-bus {
@@ -441,9 +450,9 @@ h1 {
 /* Departure rows. The list is clipped; script.js hides rows that don't fit. */
 
 .deps {
-  -webkit-flex: 1;
-  flex: 1;
-  min-height: 0;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-height: 166px; /* room for 4 rows, so the layout doesn't jump */
   overflow: hidden;
 }
 
@@ -480,7 +489,7 @@ h1 {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #ffb3d9;
+  color: #ff4fa3;
   font-size: 16px;
 }
 
@@ -506,11 +515,14 @@ h1 {
   font-size: 17px;
 }
 
-/* Brick floor with a little bus driving across */
+/* The floor: a strip of night sky with clouds and stars, then bricks with
+   a little bus driving across. It takes whatever height is left. */
 
 .ground {
   position: relative;
-  height: 46px;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-height: 64px;
   margin: 0 -16px;
   overflow: hidden;
 }
@@ -521,26 +533,81 @@ h1 {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 22px;
+  height: 31px;
   background: url("img/bricks.svg") repeat-x;
-  background-size: 32px 18px;
+  background-size: 48px 27px;
   border-top: 4px solid #140e45;
+}
+
+.ground .deco {
+  z-index: 0;
+}
+
+.deco-cloud-a {
+  top: 14%;
+  left: 5%;
+  width: 112px;
+}
+
+.deco-cloud-b {
+  top: 34%;
+  left: 47%;
+  width: 84px;
+  -webkit-transform: scaleX(-1);
+  transform: scaleX(-1);
+}
+
+.deco-cloud-c {
+  top: 6%;
+  right: 6%;
+  width: 140px;
+}
+
+.deco-star-a {
+  top: 10%;
+  left: 27%;
+  width: 20px;
+}
+
+.deco-star-b {
+  top: 46%;
+  left: 36%;
+  width: 14px;
+}
+
+.deco-star-c {
+  top: 8%;
+  left: 66%;
+  width: 24px;
+}
+
+.deco-star-d {
+  top: 40%;
+  left: 80%;
+  width: 16px;
+}
+
+.deco-star-e {
+  top: 52%;
+  left: 15%;
+  width: 12px;
 }
 
 .bus-track {
   position: absolute;
   left: 0;
-  bottom: 22px;
-  width: calc(100% + 64px);
+  bottom: 31px;
+  z-index: 1;
+  width: calc(100% + 96px);
   -webkit-animation: drive 40s linear infinite;
   animation: drive 40s linear infinite;
 }
 
 .bus {
   display: block;
-  width: 56px;
-  height: 26px;
-  margin-left: -64px;
+  width: 84px;
+  height: 39px;
+  margin-left: -96px;
 }
 
 @-webkit-keyframes drive {
@@ -564,6 +631,91 @@ h1 {
   }
 }
 
+/* Narrower landscape screens (iPad 4, Kindle Fire HDX 7"): tighten the header */
+
+@media (max-width: 1100px) {
+  .loader {
+    margin: 0 16px;
+  }
+  .loader-next {
+    visibility: hidden;
+  }
+  .weather-box {
+    margin-right: 12px;
+  }
+  .wx {
+    padding: 0 7px;
+  }
+  .wx-value {
+    font-size: 17px;
+  }
+}
+
+/* Taller landscape screens (iPad 4): roomier rows and a bigger header, so the
+   4 rows per column use the height rather than leaving empty sky. The text
+   stays the same size because the columns are narrow. */
+
+@media (min-height: 660px) and (min-width: 900px) {
+  .kicker {
+    font-size: 22px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  .clock {
+    font-size: 32px;
+  }
+  .date {
+    font-size: 21px;
+  }
+  .wx-value {
+    font-size: 20px;
+  }
+  .station-name {
+    margin-bottom: 12px;
+    font-size: 12px;
+  }
+  .towards {
+    font-size: 20px;
+  }
+  .deps {
+    min-height: 212px;
+  }
+  .deps li {
+    padding: 9px 10px;
+    margin-bottom: 8px;
+  }
+}
+
+/* Wide and tall (Kindle Fire HDX 8.9", 1280 wide): bigger text too */
+
+@media (min-height: 660px) and (min-width: 1200px) {
+  h1 {
+    font-size: 26px;
+  }
+  .clock {
+    font-size: 36px;
+  }
+  .wx-value {
+    font-size: 22px;
+  }
+  .station-name {
+    font-size: 13px;
+  }
+  .badge {
+    font-size: 11px;
+  }
+  .deps {
+    min-height: 236px;
+  }
+  .dep-in {
+    font-size: 32px;
+  }
+  .dep-time {
+    font-size: 24px;
+  }
+}
+
 /* Short landscape screens (Kindle Fire HDX 7" with Silk's bars showing):
    drop the extras so the departures keep room for a few rows */
 
@@ -572,11 +724,14 @@ h1 {
   .window-grow > .window-bar {
     display: none;
   }
+  .deps {
+    min-height: 0;
+  }
   .app {
     padding-top: 8px;
   }
   .hero {
-    margin-bottom: 10px;
+    margin: 0 0 12px;
   }
   .window {
     margin-bottom: 8px;
@@ -598,43 +753,14 @@ h1 {
     margin-top: 2px;
   }
   .ground {
-    height: 34px;
+    min-height: 48px;
   }
   .ground:after {
-    height: 10px;
-    background-position: 0 -4px;
+    height: 16px;
+    background-position: 0 -11px;
   }
   .bus-track {
-    bottom: 10px;
-  }
-}
-
-/* Bigger landscape screens (Kindle Fire HDX 8.9", 1280 wide): a bit roomier */
-
-@media (min-width: 1200px) and (min-height: 700px) {
-  body {
-    font-size: 22px;
-  }
-  h1 {
-    font-size: 22px;
-  }
-  .clock {
-    font-size: 30px;
-  }
-  .station-name {
-    font-size: 13px;
-  }
-  .badge {
-    font-size: 11px;
-  }
-  .towards {
-    font-size: 20px;
-  }
-  .dep-in {
-    font-size: 30px;
-  }
-  .dep-time {
-    font-size: 22px;
+    bottom: 16px;
   }
 }
 
@@ -664,8 +790,12 @@ h1 {
     -webkit-flex: 1;
     flex: 1;
   }
-  .deco-sparkle-1 {
+  .deco-sparkle-1,
+  .deco-sparkle-2 {
     display: none;
+  }
+  .ground {
+    height: 120px;
   }
   .window-screen,
   .stations {

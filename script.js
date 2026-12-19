@@ -14,7 +14,7 @@
 
     var API = 'https://v6.vbb.transport.rest';
     var REFRESH_MS = 60 * 1000;
-    var MAX_PER_COLUMN = 8;
+    var MAX_PER_COLUMN = 4;
     // Minutes ahead to ask for. The API's default (10) often leaves columns empty.
     var DURATION_MIN = 45;
     var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -40,7 +40,8 @@
             id: '900012102', // Checkpoint Charlie (Kochstraße)
             results: 40,
             columns: [
-                { el: 'u6-north', line: 'U6', exclude: ['Alt-Mariendorf'], label: 'Alt-Tegel' },
+                // hideDirection: never add a destination line, so all rows match
+                { el: 'u6-north', line: 'U6', exclude: ['Alt-Mariendorf'], label: 'Alt-Tegel', hideDirection: true },
                 { el: 'u6-south', line: 'U6', directions: ['Alt-Mariendorf'], label: 'Alt-Mariendorf' }
             ]
         }
@@ -131,7 +132,8 @@
         // e.g. an M29 that ends early at Wittenbergplatz.
         var direction = shortDirection(dep.direction);
         var dirHtml = '';
-        if (direction && (!column.label || direction.indexOf(column.label) === -1)) {
+        if (direction && !column.hideDirection &&
+                (!column.label || direction.indexOf(column.label) === -1)) {
             dirHtml = '<span class="dep-dir">' + escapeHtml(direction) + '</span>';
         }
 
