@@ -459,8 +459,6 @@ h1 {
 .deps li {
   display: -webkit-flex;
   display: flex;
-  -webkit-flex-wrap: wrap;
-  flex-wrap: wrap;
   -webkit-align-items: baseline;
   align-items: baseline;
   -webkit-justify-content: space-between;
@@ -481,16 +479,6 @@ h1 {
 .dep-time {
   color: #4ff0d2;
   font-size: 19px;
-}
-
-/* Only shown when a trip ends somewhere other than the column says */
-.dep-dir {
-  width: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: #ff4fa3;
-  font-size: 16px;
 }
 
 .deps li.dep-soon .dep-in {
