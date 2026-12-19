@@ -14,7 +14,7 @@
 
     var API = 'https://v6.vbb.transport.rest';
     var REFRESH_MS = 60 * 1000;
-    var MAX_PER_COLUMN = 8;
+    var MAX_PER_COLUMN = 4;
     // Minutes ahead to ask for. The API's default (10) often leaves columns empty.
     var DURATION_MIN = 45;
     var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -23,25 +23,25 @@
 
     // Each stop is fetched once. Its departures are shared between the
     // columns. A column keeps one line, and optionally only some directions
-    // (or all but some, with "exclude"). "label" is the terminus named in the
-    // column header: a row only shows its destination when it differs.
+    // (or all but some, with "exclude"). Rows show only the minutes and the
+    // time, never the destination, so every row is the same size.
     var STOPS = [
         {
             id: '900012104', // Lindenstraße
             results: 40,
             columns: [
-                { el: 'v-u', line: '248', directions: ['Alexanderplatz'], label: 'Alexanderplatz' },
-                { el: 'h-l', line: 'M29', directions: ['Wittenbergplatz', 'Roseneck'], label: 'Roseneck' },
-                { el: 'v-d', line: '248', directions: ['Südkreuz'], label: 'Südkreuz' },
-                { el: 'h-r', line: 'M29', directions: ['Hermannplatz'], label: 'Hermannplatz' }
+                { el: 'v-u', line: '248', directions: ['Alexanderplatz'] },
+                { el: 'h-l', line: 'M29', directions: ['Wittenbergplatz', 'Roseneck'] },
+                { el: 'v-d', line: '248', directions: ['Südkreuz'] },
+                { el: 'h-r', line: 'M29', directions: ['Hermannplatz'] }
             ]
         },
         {
             id: '900012102', // Checkpoint Charlie (Kochstraße)
             results: 40,
             columns: [
-                { el: 'u6-north', line: 'U6', exclude: ['Alt-Mariendorf'], label: 'Alt-Tegel' },
-                { el: 'u6-south', line: 'U6', directions: ['Alt-Mariendorf'], label: 'Alt-Mariendorf' }
+                { el: 'u6-north', line: 'U6', exclude: ['Alt-Mariendorf'] },
+                { el: 'u6-south', line: 'U6', directions: ['Alt-Mariendorf'] }
             ]
         }
     ];
@@ -77,19 +77,6 @@
         return pad(date.getHours()) + ':' + pad(date.getMinutes());
     }
 
-    function escapeHtml(text) {
-        return String(text)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
-    }
-
-    // "S+U Alexanderplatz" -> "Alexanderplatz"
-    function shortDirection(direction) {
-        return String(direction || '').replace(/^(S\+U|U|S)\s+/, '');
-    }
-
     function containsAny(text, words) {
         for (var i = 0; i < words.length; i++) {
             if (text.indexOf(words[i]) !== -1) {
@@ -113,7 +100,7 @@
         return true;
     }
 
-    function departureRow(dep, column, now) {
+    function departureRow(dep, now) {
         // Cancelled trips have no "when", only "plannedWhen".
         var cancelled = !!dep.cancelled || !dep.when;
         var when = new Date(dep.when || dep.plannedWhen);
@@ -127,18 +114,9 @@
             classes.push('dep-soon');
         }
 
-        // Name the destination only when it isn't the one in the column header,
-        // e.g. an M29 that ends early at Wittenbergplatz.
-        var direction = shortDirection(dep.direction);
-        var dirHtml = '';
-        if (direction && (!column.label || direction.indexOf(column.label) === -1)) {
-            dirHtml = '<span class="dep-dir">' + escapeHtml(direction) + '</span>';
-        }
-
         return '<li class="' + classes.join(' ') + '">' +
             '<span class="dep-in">' + label + '</span>' +
             '<span class="dep-time">' + formatTime(when) + '</span>' +
-            dirHtml +
             '</li>';
     }
 
@@ -152,7 +130,7 @@
         var count = 0;
         for (var i = 0; i < departures.length && count < MAX_PER_COLUMN; i++) {
             if (matchesColumn(departures[i], column)) {
-                html += departureRow(departures[i], column, now);
+                html += departureRow(departures[i], now);
                 count++;
             }
         }

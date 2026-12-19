@@ -8,19 +8,20 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#1a1160">
     <title>Home Dashboard</title>
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
     <div class="app" id="app">
         <header class="hero">
-            <img class="deco deco-sparkle-1" src="img/sparkle.svg" alt="">
             <div class="hero-title">
+                <img class="deco deco-sparkle-1" src="img/sparkle.svg" alt="">
+                <img class="deco deco-sparkle-2" src="img/sparkle-pink.svg" alt="">
                 <p class="kicker">welcome home, player 1</p>
                 <h1>Home <span class="h1-pink">Dashboard</span></h1>
             </div>
             <div class="loader">
                 <div class="loader-labels">
-                    <span>next update</span>
+                    <span class="loader-next">next update</span>
                     <span id="updated">loading...</span>
                 </div>
                 <div class="loader-bar"><div class="loader-fill" id="refresh-bar"></div></div>
@@ -36,7 +37,7 @@
             </div>
         </header>
 
-        <section class="window window-purple window-grow" id="bvg">
+        <section class="window window-pink window-grow" id="bvg">
             <img class="deco deco-cloud-1" src="img/cloud.svg" alt="">
             <div class="window-bar">
                 <span class="window-dots"><i></i><i></i><i></i></span>
@@ -52,12 +53,12 @@
                                 <ul class="deps" id="v-u"></ul>
                             </div>
                             <div class="column">
-                                <div class="column-head"><span class="badge badge-bus">M29</span><span class="towards">Roseneck</span></div>
-                                <ul class="deps" id="h-l"></ul>
-                            </div>
-                            <div class="column">
                                 <div class="column-head"><span class="badge badge-bus">248</span><span class="towards">Südkreuz</span></div>
                                 <ul class="deps" id="v-d"></ul>
+                            </div>
+                            <div class="column">
+                                <div class="column-head"><span class="badge badge-bus">M29</span><span class="towards">Roseneck</span></div>
+                                <ul class="deps" id="h-l"></ul>
                             </div>
                             <div class="column">
                                 <div class="column-head"><span class="badge badge-bus">M29</span><span class="towards">Hermannplatz</span></div>
@@ -84,10 +85,18 @@
         </section>
 
         <footer class="ground">
+            <img class="deco deco-cloud-a" src="img/cloud.svg" alt="">
+            <img class="deco deco-cloud-b" src="img/cloud.svg" alt="">
+            <img class="deco deco-cloud-c" src="img/cloud.svg" alt="">
+            <img class="deco deco-star-a" src="img/sparkle.svg" alt="">
+            <img class="deco deco-star-b" src="img/sparkle-pink.svg" alt="">
+            <img class="deco deco-star-c" src="img/sparkle.svg" alt="">
+            <img class="deco deco-star-d" src="img/sparkle-pink.svg" alt="">
+            <img class="deco deco-star-e" src="img/sparkle.svg" alt="">
             <div class="bus-track"><img class="bus" src="img/bus.svg" alt=""></div>
         </footer>
     </div>
 
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=5"></script>
 </body>
 </html>
