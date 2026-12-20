@@ -1,6 +1,10 @@
 /*
  * Home dashboard: BVG departures and the weather.
  *
+ * Two pages share this script: index.html shows departures in columns,
+ * board.html (body class "layout-board") shows a departure board with one
+ * row per line and big minutes, for reading from across the room.
+ *
  * The page is laid out to fit one landscape screen. Each column gets as many
  * departures as fit its height; rows that would be cut off are hidden.
  *
@@ -14,7 +18,8 @@
 
     var API = 'https://v6.vbb.transport.rest';
     var REFRESH_MS = 60 * 1000;
-    var MAX_PER_COLUMN = 4;
+    var IS_BOARD = (' ' + document.body.className + ' ').indexOf(' layout-board ') !== -1;
+    var MAX_PER_COLUMN = IS_BOARD ? 3 : 4;
     // Minutes ahead to ask for. The API's default (10) often leaves columns empty.
     var DURATION_MIN = 45;
     var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -100,24 +105,38 @@
         return true;
     }
 
-    function departureRow(dep, now) {
+    // Minutes until departure, its clock time, and its CSS class.
+    function departureInfo(dep, now) {
         // Cancelled trips have no "when", only "plannedWhen".
         var cancelled = !!dep.cancelled || !dep.when;
         var when = new Date(dep.when || dep.plannedWhen);
         var minutes = Math.round((when - now) / 60000);
-        var label = minutes <= 0 ? 'now' : minutes + ' min';
+        return {
+            minutes: minutes,
+            time: formatTime(when),
+            className: cancelled ? 'dep-cancelled' : (minutes <= 2 ? 'dep-soon' : '')
+        };
+    }
 
-        var classes = [];
-        if (cancelled) {
-            classes.push('dep-cancelled');
-        } else if (minutes <= 2) {
-            classes.push('dep-soon');
-        }
-
-        return '<li class="' + classes.join(' ') + '">' +
+    // index.html: one list row, "11 min   23:10"
+    function departureRow(dep, now) {
+        var info = departureInfo(dep, now);
+        var label = info.minutes <= 0 ? 'now' : info.minutes + ' min';
+        return '<li class="' + info.className + '">' +
             '<span class="dep-in">' + label + '</span>' +
-            '<span class="dep-time">' + formatTime(when) + '</span>' +
+            '<span class="dep-time">' + info.time + '</span>' +
             '</li>';
+    }
+
+    // board.html: one cell, big "11 min" with the clock time small underneath
+    function departureCell(dep, now) {
+        var info = departureInfo(dep, now);
+        var label = info.minutes <= 0 ? 'now' :
+            info.minutes + '<span class="cell-unit">min</span>';
+        return '<div class="cell ' + info.className + '">' +
+            '<div class="cell-in">' + label + '</div>' +
+            '<div class="cell-time">' + info.time + '</div>' +
+            '</div>';
     }
 
     function renderColumn(column, departures, now) {
@@ -130,9 +149,21 @@
         var count = 0;
         for (var i = 0; i < departures.length && count < MAX_PER_COLUMN; i++) {
             if (matchesColumn(departures[i], column)) {
-                html += departureRow(departures[i], now);
+                html += IS_BOARD ? departureCell(departures[i], now) : departureRow(departures[i], now);
                 count++;
             }
+        }
+
+        if (IS_BOARD) {
+            if (!html) {
+                html = '<div class="cell-none">no departures soon</div>';
+            }
+            // Empty cells keep the columns lined up when a line has fewer trips
+            for (; count > 0 && count < MAX_PER_COLUMN; count++) {
+                html += '<div class="cell"></div>';
+            }
+            el.innerHTML = html;
+            return;
         }
 
         el.innerHTML = html || '<li class="dep-empty">No departures soon</li>';
@@ -165,7 +196,9 @@
             var el = document.getElementById(stop.columns[i].el);
             // Keep the last good data on screen if there is any.
             if (el && !el.innerHTML) {
-                el.innerHTML = '<li class="dep-empty">Could not load departures</li>';
+                el.innerHTML = IS_BOARD ?
+                    '<div class="cell-none">could not load departures</div>' :
+                    '<li class="dep-empty">Could not load departures</li>';
             }
         }
     }
@@ -243,10 +276,11 @@
     // re-fit the departure rows to the new size.
     var resizeTimer = null;
 
-    // Line the loading bar up under the first departures column, same width.
+    // Line the loading bar up under the first departures column (or, on the
+    // board, under the line names): same width, same left edge.
     function alignLoader() {
         var loader = document.getElementById('loader');
-        var column = document.getElementById('v-u');
+        var column = loader && document.getElementById(loader.getAttribute('data-align') || 'v-u');
         if (!loader || !column) {
             return;
         }

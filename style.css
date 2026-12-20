@@ -753,6 +753,9 @@ h1 {
   .deps {
     min-height: 0;
   }
+  .loader {
+    margin-top: 0;
+  }
   .app {
     padding-top: 8px;
   }
