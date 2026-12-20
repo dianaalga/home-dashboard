@@ -237,12 +237,16 @@
             Math.min(100, Math.max(0, progress * 100)) + '%';
     }
 
-    /* Weather (Open-Meteo): today's high, low and highest chance of rain. */
+    /* Weather (Open-Meteo): today's high, low, highest chance of rain, and
+       the hours when rain is likely. */
 
     var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast' +
         '?latitude=52.5244&longitude=13.4105' +
         '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
+        '&hourly=precipitation_probability' +
         '&forecast_days=1&timezone=Europe%2FBerlin';
+    // An hour counts as "rainy" from this chance of rain upwards.
+    var RAIN_HOUR_MIN_CHANCE = 30;
     var WEATHER_REFRESH_MS = 15 * 60 * 1000;
 
     function formatDegrees(value) {
@@ -254,6 +258,27 @@
         return list && typeof list[0] === 'number' ? list[0] : null;
     }
 
+    // From the first to the end of the last hour with a real chance of rain,
+    // e.g. "14-18". Hourly times look like "2026-12-20T14:00" (local time).
+    function rainHours(hourly) {
+        var times = (hourly && hourly.time) || [];
+        var chances = (hourly && hourly.precipitation_probability) || [];
+        var first = null, last = null;
+        for (var i = 0; i < times.length; i++) {
+            if (chances[i] !== null && chances[i] >= RAIN_HOUR_MIN_CHANCE) {
+                var hour = parseInt(String(times[i]).substr(11, 2), 10);
+                if (first === null) {
+                    first = hour;
+                }
+                last = hour;
+            }
+        }
+        if (!times.length) {
+            return '--';
+        }
+        return first === null ? 'none' : first + '-' + (last + 1);
+    }
+
     function loadWeather() {
         getJSON(WEATHER_URL, function (data) {
             var daily = (data && data.daily) || {};
@@ -263,6 +288,7 @@
             document.getElementById('wx-high').innerHTML = high === null ? '--' : formatDegrees(high);
             document.getElementById('wx-low').innerHTML = low === null ? '--' : formatDegrees(low);
             document.getElementById('wx-rain').innerHTML = rain === null ? '--' : Math.round(rain) + '%';
+            document.getElementById('wx-rain-hours').innerHTML = rainHours(data && data.hourly);
         }, function (error) {
             // Keep the last values on screen; they're still today's.
             if (window.console) {
