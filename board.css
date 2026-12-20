@@ -1,0 +1,303 @@
+/*
+ * Departure-board layout (board.html), loaded after style.css.
+ *
+ * One row per line and direction, with the next three departures left to
+ * right: big chunky minutes and the clock time small underneath, so it reads
+ * from across the room on the Kindle Fire HDX. Same old-WebKit-safe CSS as
+ * style.css (prefixed flexbox, no grid, no custom properties).
+ */
+
+/* The board fills the height. Around it everything is slimmer than on
+   index.html, to leave the rows as much room as possible. */
+
+.layout-board .window-grow {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+}
+
+.layout-board .hero {
+  margin-bottom: 12px;
+}
+
+/* The cloud on the card's corner would cover the right-hand times */
+.layout-board .deco-cloud-1 {
+  display: none;
+}
+
+/* Loading bar with "updated HH:MM" beside it, under the line names */
+.layout-board .loader {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  margin: 2px 0 8px;
+}
+
+.layout-board .loader-bar {
+  -webkit-flex: 1;
+  flex: 1;
+}
+
+.layout-board .loader-label {
+  margin: 0 0 0 10px;
+}
+
+/* Floor: just bricks and the small bus. Clouds and stars come back on
+   taller screens (below). */
+.layout-board .ground {
+  -webkit-flex: none;
+  flex: none;
+  height: 44px;
+  min-height: 0;
+}
+
+.layout-board .ground .deco {
+  display: none;
+}
+
+.layout-board .ground:after {
+  height: 16px;
+  background-position: 0 -11px;
+}
+
+.layout-board .bus-track {
+  bottom: 16px;
+  width: calc(100% + 64px);
+}
+
+.layout-board .bus {
+  width: 56px;
+  height: 26px;
+  margin-left: -64px;
+}
+
+.board {
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+}
+
+.board-row {
+  -webkit-flex: 1;
+  flex: 1;
+  min-height: 0;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+}
+
+.board-row + .board-row {
+  border-top: 2px dashed #4a3cb0;
+}
+
+/* Solid line between the bus stop (Lindenstraße) and the U-Bahn (Checkpoint Charlie) */
+.board-row + .board-row-station {
+  border-top: 3px solid #4a3cb0;
+}
+
+/* Line badge and destination */
+
+.board-line {
+  -webkit-flex: none;
+  flex: none;
+  width: 31%;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  padding-right: 10px;
+}
+
+.board-line .badge {
+  -webkit-flex: none;
+  flex: none;
+  width: 62px;
+  margin-right: 12px;
+  font-size: 13px;
+}
+
+.board-to {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #d9ccff;
+  font-size: 28px;
+}
+
+.board-to:before {
+  content: "\2192  ";
+  color: #ff4fa3;
+}
+
+/* Departure cells */
+
+.board-cells {
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  display: -webkit-flex;
+  display: flex;
+}
+
+.cell {
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.cell-in {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  font-size: 30px;
+  line-height: 1;
+  white-space: nowrap;
+  color: #ffd23f;
+  text-shadow: 3px 3px 0 #140e45;
+}
+
+.cell-unit {
+  margin-left: 4px;
+  font-family: "VT323", "Courier New", monospace;
+  font-size: 20px;
+  color: #d9ccff;
+  text-shadow: none;
+}
+
+.cell-time {
+  margin-top: 5px;
+  font-size: 19px;
+  line-height: 1;
+  color: #4ff0d2;
+}
+
+.cell.dep-soon .cell-in {
+  color: #ff4fa3;
+}
+
+.cell.dep-cancelled {
+  opacity: 0.5;
+}
+
+.cell.dep-cancelled .cell-in,
+.cell.dep-cancelled .cell-time {
+  color: #d9ccff;
+  text-decoration: line-through;
+}
+
+.cell-none {
+  -webkit-flex: 1;
+  flex: 1;
+  text-align: center;
+  color: #d9ccff;
+  font-size: 22px;
+}
+
+/* Short screens (Kindle with Silk's bars showing) */
+
+@media (max-height: 560px) {
+  .layout-board .app {
+    padding-top: 6px;
+  }
+  .layout-board .hero {
+    margin-bottom: 8px;
+  }
+  .cell-in {
+    font-size: 24px;
+  }
+  .cell-unit {
+    font-size: 18px;
+  }
+  .cell-time {
+    margin-top: 2px;
+    font-size: 16px;
+  }
+  .board-to {
+    font-size: 24px;
+  }
+}
+
+/* Taller screens: everything a size bigger, in two steps */
+
+@media (min-height: 660px) and (min-width: 900px) {
+  .layout-board .ground {
+    height: 70px;
+  }
+  .layout-board .ground .deco {
+    display: block;
+  }
+  .cell-in {
+    font-size: 34px;
+  }
+  .cell-unit {
+    font-size: 22px;
+  }
+  .cell-time {
+    margin-top: 6px;
+    font-size: 21px;
+  }
+  .board-to {
+    font-size: 30px;
+  }
+  .board-line .badge {
+    width: 70px;
+    font-size: 15px;
+  }
+}
+
+@media (min-height: 740px) and (min-width: 900px) {
+  .layout-board .ground {
+    height: 96px;
+  }
+  .layout-board .ground:after {
+    height: 31px;
+    background-position: 0 0;
+  }
+  .layout-board .bus-track {
+    bottom: 31px;
+    width: calc(100% + 96px);
+  }
+  .layout-board .bus {
+    width: 84px;
+    height: 39px;
+    margin-left: -96px;
+  }
+  .cell-in {
+    font-size: 38px;
+  }
+  .cell-unit {
+    font-size: 24px;
+  }
+  .cell-time {
+    margin-top: 7px;
+    font-size: 23px;
+  }
+  .board-to {
+    font-size: 32px;
+  }
+}
+
+/* Portrait: rows get a fixed height and the page scrolls */
+
+@media (orientation: portrait), (max-width: 899px) {
+  .board-row {
+    height: 76px;
+  }
+  .board-line {
+    width: 38%;
+  }
+  .board-to {
+    font-size: 22px;
+  }
+  .cell-in {
+    font-size: 22px;
+  }
+  .layout-board .ground {
+    height: 120px;
+  }
+}

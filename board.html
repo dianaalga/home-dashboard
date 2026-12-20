@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1a1160">
+    <title>Home Dashboard (board)</title>
+    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="board.css?v=7">
+</head>
+<!-- Departure-board layout, big minutes for reading from across the room.
+     Same data and script as index.html. -->
+<body class="layout-board">
+    <div class="app" id="app">
+        <header class="hero">
+            <div class="hero-title">
+                <p class="kicker">welcome home, player 1</p>
+                <h1>Home <span class="h1-pink">Dashboard</span><img class="deco deco-sparkle-1" src="img/sparkle.svg" alt=""><img class="deco deco-sparkle-2" src="img/sparkle-pink.svg" alt=""></h1>
+            </div>
+            <div class="weather-box" id="weather" title="Today in Berlin">
+                <div class="wx"><span class="wx-label">high</span><span class="wx-value" id="wx-high">--</span></div>
+                <div class="wx"><span class="wx-label">low</span><span class="wx-value" id="wx-low">--</span></div>
+                <div class="wx"><span class="wx-label">rain</span><span class="wx-value" id="wx-rain">--</span></div>
+            </div>
+            <div class="clock-box">
+                <div class="clock" id="clock">--:--</div>
+                <div class="date" id="date"></div>
+            </div>
+        </header>
+
+        <section class="window window-pink window-grow" id="bvg">
+            <img class="deco deco-cloud-1" src="img/cloud.svg" alt="">
+            <div class="window-screen">
+                <div class="board">
+                    <div class="board-row">
+                        <div class="board-line" id="board-line-first"><span class="badge badge-bus">248</span><span class="board-to">Alexanderplatz</span></div>
+                        <div class="board-cells" id="v-u"></div>
+                    </div>
+                    <div class="board-row">
+                        <div class="board-line"><span class="badge badge-bus">248</span><span class="board-to">Südkreuz</span></div>
+                        <div class="board-cells" id="v-d"></div>
+                    </div>
+                    <div class="board-row">
+                        <div class="board-line"><span class="badge badge-bus">M29</span><span class="board-to">Roseneck</span></div>
+                        <div class="board-cells" id="h-l"></div>
+                    </div>
+                    <div class="board-row">
+                        <div class="board-line"><span class="badge badge-bus">M29</span><span class="board-to">Hermannplatz</span></div>
+                        <div class="board-cells" id="h-r"></div>
+                    </div>
+                    <div class="board-row board-row-station">
+                        <div class="board-line"><span class="badge badge-u6">U6</span><span class="board-to">Alt-Tegel</span></div>
+                        <div class="board-cells" id="u6-north"></div>
+                    </div>
+                    <div class="board-row">
+                        <div class="board-line"><span class="badge badge-u6">U6</span><span class="board-to">Alt-Mariendorf</span></div>
+                        <div class="board-cells" id="u6-south"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lined up under the line names by script.js -->
+        <div class="loader" id="loader" data-align="board-line-first" title="Time until the next update">
+            <div class="loader-bar"><div class="loader-fill" id="refresh-bar"></div></div>
+            <div class="loader-label" id="updated">loading...</div>
+        </div>
+
+        <footer class="ground">
+            <img class="deco deco-cloud-a" src="img/cloud.svg" alt="">
+            <img class="deco deco-cloud-b" src="img/cloud.svg" alt="">
+            <img class="deco deco-cloud-c" src="img/cloud.svg" alt="">
+            <img class="deco deco-star-a" src="img/sparkle.svg" alt="">
+            <img class="deco deco-star-b" src="img/sparkle-pink.svg" alt="">
+            <img class="deco deco-star-c" src="img/sparkle.svg" alt="">
+            <img class="deco deco-star-d" src="img/sparkle-pink.svg" alt="">
+            <img class="deco deco-star-e" src="img/sparkle.svg" alt="">
+            <div class="bus-track"><img class="bus" src="img/bus.svg" alt=""></div>
+        </footer>
+    </div>
+
+    <script src="script.js?v=7"></script>
+</body>
+</html>
